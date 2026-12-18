@@ -110,9 +110,9 @@ public class Service {
 		}
 		if(!Optional.ofNullable(MRole.getDefault().getProcessAccess(process.getAD_Process_ID())).orElse(false)) {
 			if (process.isReport()) {
-				throw new AdempiereException("@AccessCannotReport@");
+				throw new AdempiereException("@AccessCannotReport@ " + process.getName() + " (" + process.getAD_Process_ID() + ")");
 			}
-			throw new AdempiereException("@AccessCannotProcess@");
+			throw new AdempiereException("@AccessCannotProcess@ " + process.getName() + " (" + process.getAD_Process_ID() + ")");
 		}
 		Env.setContext(Env.getCtx(), "#AD_Client_ID", clientId);
 		//	Call process builder
